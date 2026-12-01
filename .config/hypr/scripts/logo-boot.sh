@@ -13,7 +13,7 @@ if [[ $EUID -ne 0 ]]; then
 fi
 
 CASA=$(getent passwd "${SUDO_USER:-root}" | cut -d: -f6)
-IMG="${1:-$CASA/Imagens/Logo/7 Sem Título_20260615203441.png}"
+IMG="${1:-$CASA/.config/hypr/logo-boot.png}"   # a imagem original fica junto da config (e no repositório de dotfiles)
 ALTURA=100   # px; a logo do Arch tem 86. Aparece em tamanho real (sem escala).
 
 ORIGEM=/usr/share/plymouth/themes/bgrt

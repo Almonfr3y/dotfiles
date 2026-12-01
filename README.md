@@ -41,7 +41,7 @@ git clone https://github.com/Almonfr3y/dotfiles.git ~/dotfiles
 cp -r ~/dotfiles/.config/. ~/.config/
 ```
 
-Os scripts `instalar-tela-login.sh`, `liberar-sync-login.sh`, `personalizacao-root.sh` e `logo-boot.sh` (troca a logo da tela de boot) mexem no sistema e precisam de `sudo`. Leia cada um antes de rodar.
+Os scripts `instalar-tela-login.sh`, `liberar-sync-login.sh`, `personalizacao-root.sh` e `logo-boot.sh` (troca a logo da tela de boot pela imagem `.config/hypr/logo-boot.png`) mexem no sistema e precisam de `sudo`. Leia cada um antes de rodar.
 
 ## Atualizar este repositório
 
