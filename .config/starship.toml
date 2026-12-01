@@ -1,0 +1,70 @@
+# Prompt do fish (Starship) — https://starship.rs/config/
+# Usa as cores ANSI do terminal (red, blue, purple...), que o Noctalia gera a partir do wallpaper,
+# então o prompt muda de cor junto com o resto do desktop.
+
+"$schema" = "https://starship.rs/config-schema.json"
+
+add_newline = true
+
+# Linha 1: pasta · git · node/projeto · duração do último comando
+# Linha 2: seta (verde se o último comando deu certo, vermelha se falhou)
+format = """
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$nodejs\
+$package\
+$python\
+$cmd_duration
+$character"""
+
+[directory]
+style = "bold blue"
+truncation_length = 3
+truncate_to_repo = true        # dentro de um repo, mostra o caminho a partir da raiz dele
+read_only = " 󰌾"
+
+[git_branch]
+symbol = " "
+style = "bold purple"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "yellow"
+format = "([$all_status$ahead_behind]($style) )"
+conflicted = "="
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?${count}"
+stashed = "≡"
+modified = "!${count}"
+staged = "+${count}"
+renamed = "»${count}"
+deleted = "✘${count}"
+
+[nodejs]
+symbol = " "
+style = "green"
+format = "[$symbol$version]($style) "
+
+[package]
+symbol = "󰏗 "
+style = "cyan"
+format = "[$symbol$version]($style) "
+
+[python]
+symbol = " "
+style = "yellow"
+format = "[$symbol$version( \\($virtualenv\\))]($style) "
+
+[cmd_duration]
+min_time = 2000                # só aparece se o comando demorou mais de 2s
+style = "dimmed white"
+format = "[󱎫 $duration]($style)"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"

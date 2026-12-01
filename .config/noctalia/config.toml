@@ -1,0 +1,83 @@
+# Noctalia 5 config — bar layout adapted from R7rainz/dotfiles (Noctalia 4 settings.json)
+
+[theme]
+mode    = "dark"
+source  = "wallpaper"                # cores geradas do wallpaper (waypaper avisa o Noctalia via post_command)
+wallpaper_scheme = "m3-content"
+community_palette = "GitHub Dark"   # his scheme; fetched from api.noctalia.dev
+builtin = "Noctalia"
+
+[theme.templates]                   # aplica as cores do wallpaper nos outros apps
+enable_builtin_templates   = true
+builtin_ids                = ["alacritty", "btop", "gtk3", "gtk4", "kcolorscheme", "hyprland", "cava"]
+enable_community_templates = true
+community_ids              = ["pywalfox", "papirus-icons", "bat", "eza", "fzf", "konsole"]
+
+[wallpaper]
+enabled = false                     # quem desenha o fundo é o awww (ver ~/.config/hypr/scripts/wallpaper-mudou.sh)
+
+# Ociosidade: escurece 2s antes, bloqueia aos 5 min e apaga a tela aos 6 min
+# (se já estiver bloqueado, apaga após 1 min). Pausar: noctalia msg caffeine-toggle (SUPER+SHIFT+C).
+[idle.behavior.lock]
+enabled = true
+action  = "lock"
+timeout = 300
+
+[idle.behavior.screen-off]
+enabled        = true
+action         = "screen-off"
+timeout        = 360
+locked_timeout = 60
+
+[bar.main]
+position           = "top"
+thickness          = 34
+background_opacity = 1.0
+compositor_blur    = true
+radius             = 12
+margin_ends        = 9
+margin_edge        = 4
+padding            = 14
+widget_spacing     = 6
+shadow             = true
+capsule            = false
+
+start  = ["workspaces", "cpu", "temp", "ram", "disk"]
+center = ["active_window", "media"]
+end    = ["tray", "notifications", "volume", "brightness", "battery", "clock", "session"]
+
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_usage"
+
+[widget.temp]
+type = "sysmon"
+stat = "cpu_temp"
+
+[widget.ram]
+type = "sysmon"
+stat = "ram_used"
+
+[widget.disk]
+type = "sysmon"
+stat = "disk_used_pct"
+path = "/"
+
+# Tela de bloqueio (também aparece ao suspender): wallpaper desfocado com um véu das cores do tema
+[lockscreen]
+blur_intensity      = 0.65
+tint_color          = "surface"
+tint_intensity      = 0.35
+transition          = ["fade", "disc", "golden"]   # só as suaves, como a troca de wallpaper
+transition_duration = 1200
+edge_smoothness     = 0.4
+
+# Painéis (launcher, clipboard, central de controle) em modo "vidro": fundo translúcido com blur do Hyprland
+[shell.panel]
+transparency_mode = "glass"
+
+[notification]
+background_opacity = 0.85
+
+[osd]
+background_opacity = 0.85
