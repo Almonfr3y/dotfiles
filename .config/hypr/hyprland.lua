@@ -22,6 +22,17 @@
 ------------------
 
 -- See https://wiki.hypr.land/configuring/core/monitors/
+-- Posições geradas por scripts/monitores.sh (menu SUPER + SHIFT + D) em monitores.lua.
+-- O script lê os monitores conectados e calcula as posições para qualquer monitor; ao plugar
+-- um monitor novo, scripts/monitores-vigia.sh reaplica o lado escolhido.
+local okMon, layoutMon = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/monitores.lua")  -- dofile: relê a cada reload
+if okMon and type(layoutMon) == "table" then
+    for _, m in ipairs(layoutMon.monitores or {}) do
+        hl.monitor({ output = m.output, mode = "preferred", position = m.position, scale = "1.2" })
+    end
+end
+
+-- Qualquer outro monitor conectado: posição automática.
 hl.monitor({
     output   = "",
     mode     = "preferred",
@@ -64,6 +75,13 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("noctalia")
   -- Reaplica as cores do Noctalia no Firefox toda vez que ele abre
   hl.exec_cmd("~/.config/hypr/scripts/firefox-cores.sh")
+  -- Reaplica a posição dos monitores quando um monitor é plugado
+  hl.exec_cmd("~/.config/hypr/scripts/monitores-vigia.sh")
+  -- Zane: o Hyprland não lê ~/.config/autostart, então iniciamos aqui a unidade que o systemd gera do
+  -- zane.desktop. Espera a sessão gráfica (variáveis do Wayland). Desligar no app remove a unidade.
+  hl.exec_cmd("sh -c 'for i in $(seq 100); do systemctl --user -q is-active graphical-session.target && break; sleep 0.2; done; systemctl --user start app-zane@autostart.service'")
+  -- Zane.Notes: sobe escondido no login, para o SUPER + N abrir na hora (e as notas adesivas voltarem à tela)
+  hl.exec_cmd(os.getenv("HOME") .. "/.local/bin/zane-notes --escondido")
 end)
 
 
@@ -290,13 +308,6 @@ hl.gesture({
     action = "workspace"
 })
 
--- Example per-device config
--- See https://wiki.hypr.land/configuring/core/devices/ for more
-hl.device({
-    name        = "epic-mouse-v1",
-    sensitivity = -0.5,
-})
-
 
 ---------------------
 ---- KEYBINDINGS ----
@@ -311,18 +322,23 @@ local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close(), { desc
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("noctalia msg session lock"), { description = "Bloquear tela" })
 hl.bind(mainMod .. " + SHIFT + L", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"), { description = "Sair do Hyprland" })
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("pkill -x wlogout || wlogout -b 5 -T 340 -B 340 -c 0 -r 0 -p layer-shell"), { description = "Menu de desligar" })
+hl.bind("ALT + F4", hl.dsp.exec_cmd("pkill -x wlogout || wlogout -b 5 -T 340 -B 340 -c 0 -r 0 -p layer-shell"), { description = "Menu de desligar" })
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("noctalia msg caffeine-toggle"), { description = "Impedir bloqueio automático (cafeína)" })
+hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.config/hypr/scripts/monitores.sh"), { description = "Posição dos monitores" })
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager), { description = "Gerenciador de arquivos" })
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }), { description = "Alternar janela flutuante" })
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu), { description = "Abrir aplicativos" })
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("waypaper"), { description = "Escolher wallpaper" })
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo(), { description = "Pseudo-tile" })
+hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("gtk-launch zane"), { description = "Abrir o Zane" })
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"), { description = "Alternar divisão (dwindle)" })
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("firefox"), { description = "Firefox" })
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(terminal .. " -e $HOME/.local/bin/claude"), { description = "Claude Code" })
 
 -- Ideias do ML4W / end-4 (bloco 2)
-hl.bind(mainMod .. " + slash",     hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/atalhos.sh"),       { description = "Lista de atalhos" })
+-- Tecla Windows sozinha (ao soltar): abre a aba Início da central de controle do Noctalia
+hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center home"), { release = true, description = "Central de controle (Início)" })
+hl.bind(mainMod .. " + slash",    hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/atalhos.sh"),       { description = "Lista de atalhos" })
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"),         { description = "Histórico do clipboard" })
 hl.bind(mainMod .. " + TAB",       hl.dsp.exec_cmd("noctalia msg window-switcher"),                { description = "Alternar janelas (visão geral)" })
 hl.bind("ALT + TAB",               hl.dsp.exec_cmd("noctalia msg window-switcher"),                { description = "Alternar janelas" })
@@ -357,6 +373,24 @@ for i = 1, 10 do
     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }), { description = "Mover janela p/ workspace " .. i })
 end
 
+-- Terminal suspenso (estilo Quake): desce do topo com SUPER + ' (a tecla ao lado do 1).
+-- Abre o Alacritty na primeira vez; depois só mostra/esconde o mesmo terminal (o que estava rodando continua).
+-- A janela vai para o workspace especial "dropdown" (regra "terminal-suspenso" lá embaixo).
+hl.bind(mainMod .. " + apostrophe", hl.dsp.exec_cmd(
+    "hyprctl clients -j | jq -e 'any(.[]; .class == \"terminal-suspenso\")' >/dev/null"
+    .. " && hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"dropdown\")'"
+    .. " || " .. terminal .. " --class terminal-suspenso"
+), { description = "Terminal suspenso" })
+
+-- Zane.Notes (caderno suspenso): SUPER + N mostra/esconde, do mesmo jeito que o terminal suspenso.
+-- Se o app ainda não está na tela (ou não está rodando), chamar o binário mostra a janela;
+-- ela vai para o workspace especial "notas" (regra "zane-notes" lá embaixo). Esc também esconde.
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(
+    "hyprctl clients -j | jq -e 'any(.[]; .class == \"zane-notes\" and .title == \"Zane.Notes\")' >/dev/null"
+    .. " && hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"notas\")'"
+    .. " || " .. os.getenv("HOME") .. "/.local/bin/zane-notes"
+), { description = "Zane.Notes (caderno suspenso)" })
+
 -- Example special workspace (scratchpad)
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"),                { description = "Mostrar/ocultar rascunho" })
 hl.bind(mainMod .. " + SHIFT + M", hl.dsp.window.move({ workspace = "special:magic" }), { description = "Mover janela p/ rascunho" })
@@ -369,12 +403,26 @@ hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd("noctalia msg screenshot-anno
 hl.bind(mainMod .. " + SHIFT + X", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/conta-gotas.sh"),           { description = "Conta-gotas (copia a cor)" })
 hl.bind(mainMod .. " + period",    hl.dsp.exec_cmd("noctalia msg panel-toggle launcher /emo"),             { description = "Seletor de emoji" })
 
--- Scroll through existing workspaces with mainMod + scroll
-hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }), { description = "Próximo workspace" })
-hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }), { description = "Workspace anterior" })
+-- SUPER + roda do mouse: troca de workspace.
+-- Se estiver arrastando uma janela (SUPER + botão esquerdo segurado), a janela vai junto.
+local arrastandoJanela = false
+local function rodaWorkspace(direcao)
+    return function()
+        if arrastandoJanela then
+            hl.dispatch(hl.dsp.window.move({ workspace = direcao }))
+        else
+            hl.dispatch(hl.dsp.focus({ workspace = direcao }))
+        end
+    end
+end
+hl.bind(mainMod .. " + mouse_down", rodaWorkspace("e+1"), { description = "Próximo workspace (leva a janela se arrastando)" })
+hl.bind(mainMod .. " + mouse_up",   rodaWorkspace("e-1"), { description = "Workspace anterior (leva a janela se arrastando)" })
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true, description = "Arrastar janela" })
+-- Marcam início/fim do arraste (para a roda acima saber que há janela segurada)
+hl.bind(mainMod .. " + mouse:272", function() arrastandoJanela = true end,  { non_consuming = true })
+hl.bind("mouse:272", function() arrastandoJanela = false end, { release = true, ignore_mods = true, non_consuming = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true, description = "Redimensionar janela" })
 
 -- Laptop multimedia keys for volume and LCD brightness
@@ -439,15 +487,6 @@ hl.layer_rule({
 -- })
 -- overlayLayerRule:set_enabled(false)
 
--- Hyprland-run windowrule
-hl.window_rule({
-    name  = "move-hyprland-run",
-    match = { class = "hyprland-run" },
-
-    move  = "20 monitor_h-120",
-    float = true,
-})
-
 -- Janelas que ficam melhor flutuando (ideia do ML4W / end-4)
 hl.window_rule({
     name  = "float-utilitarios",
@@ -474,12 +513,26 @@ hl.window_rule({
 })
 
 -- Transparência por app (o blur do Hyprland aparece por trás). Valores: "ativa inativa".
--- O Alacritty já tem opacity = 0.92 no próprio alacritty.toml, por isso não está aqui.
+-- O Alacritty (e o Claude Code dentro dele) usa opacity = 0.80 no alacritty.toml; a regra "transparencia-terminal" cuida da janela sem foco.
 -- Firefox, vídeos e jogos ficam opacos (não entram em nenhuma regra).
 hl.window_rule({
     name    = "transparencia-apps",
-    match   = { class = "^(org.kde.dolphin|org.kde.kate|org.kde.konsole|org.kde.ark)$" },
+    match   = { class = "^(org.kde.kate|org.kde.konsole|org.kde.ark)$" },
     opacity = "0.92 0.85",
+})
+
+-- Dolphin mais transparente que os outros (diminua os números para mais transparência)
+hl.window_rule({
+    name    = "transparencia-dolphin",
+    match   = { class = "^(org.kde.dolphin)$" },
+    opacity = "0.80 0.70",
+})
+
+-- Alacritty igual ao Dolphin: 0.80 em foco (só o fundo, pelo alacritty.toml) e 0.70 sem foco (0.80 x 0.875)
+hl.window_rule({
+    name    = "transparencia-terminal",
+    match   = { class = "^(Alacritty|terminal-suspenso)$" },
+    opacity = "1.0 0.875",
 })
 
 -- Cada app no seu workspace (troque os números à vontade)
@@ -493,5 +546,53 @@ hl.window_rule({
     name      = "workspace-steam",
     match     = { class = "^(steam|steam_app_.*)$" },
     workspace = "9 silent",   -- abre no 9 sem te puxar pra lá
+})
+-- Atenção: a regra vale para TODA janela do app (foi o que incomodou no Firefox).
+-- Se alguma destas atrapalhar, é só comentar o bloco.
+hl.window_rule({
+    name      = "workspace-codigo",          -- VS Code (flatpak)
+    match     = { class = "^([Cc]ode|code-url-handler)$" },
+    workspace = "2",
+})
+hl.window_rule({
+    name      = "workspace-documentos",      -- LibreOffice (Writer, Calc, Impress...)
+    match     = { class = "^(libreoffice.*|soffice)$" },
+    workspace = "3",
+})
+hl.window_rule({
+    name      = "workspace-jogos",           -- jogos fora da Steam: Factorio, Stardew, RetroArch, FM (wine)
+    match     = { class = "^(factorio|StardewValley|Stardew Valley|com.libretro.RetroArch|retroarch|fm.exe)$" },
+    workspace = "9",          -- aqui sem "silent": você abriu o jogo para jogar
+})
+
+-- Terminal suspenso (atalho SUPER + '): flutua no topo, centralizado, e vive no workspace especial "dropdown".
+-- A animação "specialWorkspace" (slidevert) faz ele descer/subir.
+hl.window_rule({
+    name      = "terminal-suspenso",
+    match     = { class = "^terminal-suspenso$" },
+    float     = true,
+    size      = "monitor_w*0.7 monitor_h*0.5",
+    move      = "monitor_w*0.15 50",
+    workspace = "special:dropdown",
+})
+
+-- Zane.Notes (atalho SUPER + N): flutua no topo, centralizado, e vive no workspace especial "notas".
+-- Um pouco mais alto que o terminal suspenso, porque é um caderno.
+hl.window_rule({
+    name      = "zane-notes",
+    match     = { class = "^zane-notes$", title = "^Zane\\.Notes$" },
+    float     = true,
+    size      = "monitor_w*0.7 monitor_h*0.65",
+    move      = "monitor_w*0.15 50",
+    workspace = "special:notas",
+})
+
+-- Notas adesivas do Zane.Notes ("Fixar na tela"): flutuam e aparecem em todos os workspaces.
+-- Todas as janelas do app têm a mesma classe; as adesivas se distinguem pelo título "Adesiva: ...".
+hl.window_rule({
+    name  = "zane-notes-adesiva",
+    match = { class = "^zane-notes$", title = "^Adesiva: .*$" },
+    float = true,
+    pin   = true,
 })
 

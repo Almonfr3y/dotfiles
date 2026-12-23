@@ -3,14 +3,14 @@
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
     "color": {
-      "1": "#bcc8ce",
-      "2": "#cec3d2"
+      "1": "#97cbff",
+      "2": "#ebb3f8"
     }
   },
   "display": {
     "color": {
-      "keys": "#bcc8ce",
-      "title": "#cec3d2"
+      "keys": "#97cbff",
+      "title": "#ebb3f8"
     }
   },
   "modules": [

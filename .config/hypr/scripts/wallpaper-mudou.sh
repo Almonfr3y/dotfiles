@@ -64,6 +64,7 @@ with open(destino, "w") as f:
 #    - recarrega o Hyprland, para a borda das janelas pegar as cores novas;
 #    - copia wallpaper e cores para a tela de login (Noctalia Greeter). Erros vão para o
 #      journal (journalctl --user -t tela-login). Detalhes em sincronizar-tela-login.sh.
+#    - refaz o fundo e as cores do menu do GRUB (journalctl -t tema-grub), em tema-grub.sh.
 #    Antes era um "sleep 3" fixo, mas o Noctalia às vezes demora mais e a borda ficava com
 #    as cores do wallpaper anterior. Agora espera o arquivo mudar (até 30s) e então aplica.
 #    Roda solto, para não atrasar a troca.
@@ -76,6 +77,7 @@ setsid -f sh -c '
     sleep 0.3   # garante que o Noctalia terminou de escrever o arquivo
     hyprctl reload >/dev/null
     "$HOME/.config/hypr/scripts/sincronizar-tela-login.sh" "$img" 2>&1 | systemd-cat -t tela-login
+    "$HOME/.config/hypr/scripts/tema-grub.sh" 2>&1 | systemd-cat -t tema-grub
 ' _ "$TEMA_HYPR" "$tema_antes" "$img" >/dev/null 2>&1
 
 wait

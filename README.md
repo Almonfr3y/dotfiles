@@ -1,14 +1,14 @@
 # dotfiles
 
 Meu desktop **Hyprland** no CachyOS, com a config em Lua (`hyprland.lua`) e o shell [Noctalia](https://github.com/noctalia-dev).
-Tudo muda de cor junto com o wallpaper: as bordas das janelas, a barra, o terminal, o prompt, o fastfetch, o Firefox e até a tela de login.
+Tudo muda de cor junto com o wallpaper: as bordas das janelas, a barra, o terminal, o prompt, o fastfetch, o Firefox, a tela de login e até o menu do GRUB.
 
 ## O que tem aqui
 
 | Pasta | O que é |
 |---|---|
 | `.config/hypr/hyprland.lua` | Config do Hyprland: visual (blur, sombras, borda em gradiente girando), animações, atalhos e regras de janela |
-| `.config/hypr/scripts/` | Scripts de troca de wallpaper, lista de atalhos, conta-gotas, cores do Firefox e tela de login |
+| `.config/hypr/scripts/` | Scripts de troca de wallpaper, lista de atalhos, conta-gotas, cores do Firefox, posição dos monitores, tela de login e tema do GRUB |
 | `.config/noctalia/` | Barra, tela de bloqueio, ociosidade e templates de cores |
 | `.config/alacritty/` | Terminal (JetBrainsMono Nerd Font, transparência) |
 | `.config/waypaper/` | Seletor de wallpaper. Chama `wallpaper-mudou.sh` a cada troca |
@@ -25,7 +25,9 @@ Os arquivos `hypr/noctalia.lua`, `alacritty/themes/noctalia.toml`, `cava/themes/
 | `SUPER + R` | Launcher |
 | `SUPER + W` | Escolher wallpaper |
 | `SUPER + /` | Lista de todos os atalhos |
-| `SUPER + Escape` | Menu de desligar |
+| `SUPER + Escape` ou `ALT + F4` | Menu de desligar |
+| `SUPER + '` | Terminal suspenso |
+| `SUPER + SHIFT + D` | Posição dos monitores |
 | `SUPER + SHIFT + S` | Captura de área |
 | `SUPER + SHIFT + X` | Conta-gotas |
 | `SUPER + SHIFT + V` | Histórico do clipboard |

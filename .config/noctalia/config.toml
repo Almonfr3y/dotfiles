@@ -11,7 +11,7 @@ builtin = "Noctalia"
 enable_builtin_templates   = true
 builtin_ids                = ["alacritty", "btop", "gtk3", "gtk4", "kcolorscheme", "hyprland", "cava"]
 enable_community_templates = true
-community_ids              = ["pywalfox", "papirus-icons", "bat", "eza", "fzf", "konsole"]
+community_ids              = ["pywalfox", "papirus-icons", "bat", "eza", "fzf", "konsole", "vscode"]
 
 [wallpaper]
 enabled = false                     # quem desenha o fundo é o awww (ver ~/.config/hypr/scripts/wallpaper-mudou.sh)
