@@ -1,0 +1,48 @@
+/* Menu de desligar (SUPER + Escape). Cores = as do GTK que o Noctalia gera do wallpaper. */
+@import url("file:///home/miguel/.config/gtk-3.0/noctalia.css");
+
+@define-color reflexo_topo alpha(white, 0.38);
+@define-color reflexo_meio alpha(white, 0.10);
+
+* {
+    background-image: none;
+    box-shadow: none;
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+}
+
+window {
+    background-color: alpha(@window_bg_color, 0.55);   /* o blur do Hyprland aparece por trás */
+}
+
+button {
+    color: @window_fg_color;
+    background-color: alpha(@popover_bg_color, 0.45);
+    border: 1px solid alpha(white, 0.30);
+    box-shadow: inset 0 1px 0 alpha(white, 0.45), 0 8px 24px alpha(black, 0.30);
+    border-radius: 24px;
+    margin: 12px;
+    /* duas camadas: o ícone e, por trás, o reflexo de vidro na metade de cima */
+    background-repeat: no-repeat, no-repeat;
+    background-position: center 40%, 0 0;
+    background-size: 22%, 100% 100%;
+    transition: all 200ms ease;
+}
+
+button:focus, button:hover {
+    background-color: alpha(@accent_color, 0.25);
+    border-color: @accent_color;
+    background-size: 26%, 100% 100%;
+    outline-style: none;
+}
+
+button:active {
+    background-color: @accent_color;
+    color: @accent_fg_color;
+}
+
+#lock     { background-image: url("/usr/share/wlogout/icons/lock.png"), linear-gradient(to bottom, @reflexo_topo 0%, @reflexo_meio 49%, transparent 50%, transparent 78%, alpha(@accent_color, 0.22) 100%); }
+#suspend  { background-image: url("/usr/share/wlogout/icons/suspend.png"), linear-gradient(to bottom, @reflexo_topo 0%, @reflexo_meio 49%, transparent 50%, transparent 78%, alpha(@accent_color, 0.22) 100%); }
+#logout   { background-image: url("/usr/share/wlogout/icons/logout.png"), linear-gradient(to bottom, @reflexo_topo 0%, @reflexo_meio 49%, transparent 50%, transparent 78%, alpha(@accent_color, 0.22) 100%); }
+#reboot   { background-image: url("/usr/share/wlogout/icons/reboot.png"), linear-gradient(to bottom, @reflexo_topo 0%, @reflexo_meio 49%, transparent 50%, transparent 78%, alpha(@accent_color, 0.22) 100%); }
+#shutdown { background-image: url("/usr/share/wlogout/icons/shutdown.png"), linear-gradient(to bottom, @reflexo_topo 0%, @reflexo_meio 49%, transparent 50%, transparent 78%, alpha(@accent_color, 0.22) 100%); }

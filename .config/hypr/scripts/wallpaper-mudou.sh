@@ -76,6 +76,8 @@ setsid -f sh -c '
     done
     sleep 0.3   # garante que o Noctalia terminou de escrever o arquivo
     hyprctl reload >/dev/null
+    "$HOME/.config/hypr/scripts/kvantum-vidro.sh" 2>&1 | systemd-cat -t kvantum-vidro   # vidro do Dolphin/Kate
+    "$HOME/.config/hypr/scripts/pastas-cor.sh" 2>&1 | systemd-cat -t pastas-cor         # pastas na cor do wallpaper
     "$HOME/.config/hypr/scripts/sincronizar-tela-login.sh" "$img" 2>&1 | systemd-cat -t tela-login
     "$HOME/.config/hypr/scripts/tema-grub.sh" 2>&1 | systemd-cat -t tema-grub
 ' _ "$TEMA_HYPR" "$tema_antes" "$img" >/dev/null 2>&1

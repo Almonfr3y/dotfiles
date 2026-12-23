@@ -4,10 +4,18 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-ITENS=(hypr noctalia alacritty waypaper fastfetch cava fish/config.fish starship.toml)
+ITENS=(hypr noctalia alacritty waypaper fastfetch cava fish/config.fish starship.toml
+       wlogout dolphinrc Kvantum/kvantum.kvconfig gtk-3.0/settings.ini gtk-4.0/settings.ini)
 
 for item in "${ITENS[@]}"; do
     mkdir -p ".config/$(dirname "$item")"
     rsync -a --delete --exclude '*.antes-*' "$HOME/.config/$item" ".config/$(dirname "$item")/"
 done
+# Firefox: só o estilo e as preferências escritas à mão (nunca o perfil, que tem senhas e histórico)
+perfil=$(find "$HOME/.config/mozilla/firefox" "$HOME/.mozilla/firefox" -maxdepth 1 -name '*.default-release' 2>/dev/null | head -1 || true)
+if [ -n "$perfil" ]; then
+    mkdir -p firefox/chrome
+    cp "$perfil/chrome/userChrome.css" firefox/chrome/
+    cp "$perfil/user.js" firefox/
+fi
 echo "Configs copiadas para $(pwd)/.config"

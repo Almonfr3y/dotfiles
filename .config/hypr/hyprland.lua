@@ -95,7 +95,7 @@ hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("XCURSOR_THEME", "phinger-cursors-dark")  -- Phinger (antes: Bibata-Modern-Classic)
 hl.env("HYPRCURSOR_THEME", "phinger-cursors-dark")
-hl.env("QT_QPA_PLATFORMTHEME", "kde")  -- Qt apps (Konsole, Dolphin) use the KDE theme/colors
+hl.env("QT_QPA_PLATFORMTHEME", "kde")  -- Qt apps (Konsole, Dolphin) use the KDE theme/colors (estilo: widgetStyle=kvantum no kdeglobals)
 
 -- Transição de wallpaper (tipo, duração, origem, curva): ver ~/.config/hypr/scripts/wallpaper-mudou.sh
 
@@ -143,7 +143,7 @@ hl.config({
 
         -- Borda da janela ativa: gradiente com as cores do wallpaper, girando (animação "borderangle")
         col = {
-            active_border   = { colors = {cores.primary, cores.secondary, cores.primary}, angle = 45 },
+            active_border   = { colors = {"rgba(ffffffcc)", cores.primary, cores.secondary, "rgba(ffffff66)"}, angle = 45 },  -- brancos = reflexo de vidro
             inactive_border = cores.surface,
         },
 
@@ -178,11 +178,11 @@ hl.config({
             passes             = 3,
             new_optimizations  = true,
             xray               = false,
-            ignore_opacity     = false,
+            ignore_opacity     = true,    -- antes: false (com opacidade < 1 o fundo nítido vazava pelo blur)
             noise              = 0.0117,
             contrast           = 1.0,
-            brightness         = 1.0,
-            vibrancy           = 0.1696,
+            brightness         = 1.1,     -- antes: 1.0
+            vibrancy           = 0.4,     -- antes: 0.1696 (vidro puxa mais as cores do fundo)
             vibrancy_darkness  = 0.0,
             popups             = true,
             popups_ignorealpha = 0.6,
@@ -521,11 +521,19 @@ hl.window_rule({
     opacity = "0.92 0.85",
 })
 
--- Dolphin mais transparente que os outros (diminua os números para mais transparência)
+-- VS Code (flatpak)
+hl.window_rule({
+    name    = "transparencia-vscode",
+    match   = { class = "^([Cc]ode)$" },
+    opacity = "0.92 0.87",
+})
+
+-- Dolphin: quem faz o vidro é o tema Kvantum NoctaliaVidro (só o fundo; texto e ícones ficam nítidos).
+-- Para mais/menos transparência: TRANSPARENCIA em ~/.config/hypr/scripts/kvantum-vidro.sh. (antes: "0.80 0.70")
 hl.window_rule({
     name    = "transparencia-dolphin",
     match   = { class = "^(org.kde.dolphin)$" },
-    opacity = "0.80 0.70",
+    opacity = "1.0 0.90",
 })
 
 -- Alacritty igual ao Dolphin: 0.80 em foco (só o fundo, pelo alacritty.toml) e 0.70 sem foco (0.80 x 0.875)

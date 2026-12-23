@@ -1,0 +1,37 @@
+/* Vidro no Firefox: abas e barra de endereço translúcidas (o blur é do Hyprland).
+   Sites e vídeos continuam opacos. Desfazer: apague a pasta chrome/ e reinicie o Firefox.
+   Mais/menos transparência: --vidro (0% = transparente, 100% = opaco). */
+:root {
+  --vidro: 55%;
+}
+
+:root:not([inFullscreen]),
+:root:not([inFullscreen]) body {
+  background: transparent !important;
+}
+
+:root:not([inFullscreen]) #navigator-toolbox {
+  background: linear-gradient(to bottom,
+      rgb(255 255 255 / 0.14) 0, rgb(255 255 255 / 0.03) 21px, transparent 22px),
+    color-mix(in srgb, var(--lwt-accent-color, #11131a) var(--vidro), transparent) !important;
+  border-bottom: 1px solid rgb(255 255 255 / 0.12) !important;
+}
+
+/* as camadas de dentro ficam limpas para o vidro aparecer uma vez só */
+:root:not([inFullscreen]) :is(#TabsToolbar, #titlebar, #nav-bar, #PersonalToolbar, #toolbar-menubar) {
+  background: transparent !important;
+}
+
+:root:not([inFullscreen]) #urlbar:not([breakout-extend]) .urlbar-background {
+  background-color: rgb(255 255 255 / 0.08) !important;
+  border: 1px solid rgb(255 255 255 / 0.14) !important;
+}
+
+.tabbrowser-tab[selected] .tab-background {
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.26), rgb(255 255 255 / 0.10) 49%, rgb(255 255 255 / 0.04) 50%) !important;
+}
+
+/* a área da página continua opaca */
+#tabbrowser-tabpanels, #browser {
+  background-color: var(--lwt-accent-color, #11131a) !important;
+}

@@ -11,7 +11,7 @@ builtin = "Noctalia"
 enable_builtin_templates   = true
 builtin_ids                = ["alacritty", "btop", "gtk3", "gtk4", "kcolorscheme", "hyprland", "cava"]
 enable_community_templates = true
-community_ids              = ["pywalfox", "papirus-icons", "bat", "eza", "fzf", "konsole", "vscode"]
+community_ids              = ["pywalfox", "bat", "eza", "fzf", "konsole", "vscode"]   # "papirus-icons" saiu: ele voltava os ícones para o Papirus a cada wallpaper
 
 [wallpaper]
 enabled = false                     # quem desenha o fundo é o awww (ver ~/.config/hypr/scripts/wallpaper-mudou.sh)
@@ -32,7 +32,7 @@ locked_timeout = 60
 [bar.main]
 position           = "top"
 thickness          = 34
-background_opacity = 1.0
+background_opacity = 0.45   # vidro (antes: 1.0)
 compositor_blur    = true
 radius             = 12
 margin_ends        = 9
