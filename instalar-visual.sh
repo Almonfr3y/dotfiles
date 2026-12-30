@@ -40,7 +40,7 @@ fi
 perfil=$(find "$C/mozilla/firefox" "$HOME/.mozilla/firefox" -maxdepth 1 -name '*.default-release' 2>/dev/null | head -1 || true)
 if [ -n "$perfil" ]; then
     mkdir -p "$perfil/chrome"
-    for a in user.js chrome/userChrome.css; do
+    for a in user.js chrome/userChrome.css chrome/userContent.css; do
         if [ -f "$perfil/$a" ] && ! cmp -s "firefox/$a" "$perfil/$a"; then cp "$perfil/$a" "$perfil/$a.antes"; fi
         cp "firefox/$a" "$perfil/$a"
     done

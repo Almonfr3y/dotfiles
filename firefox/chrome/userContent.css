@@ -1,0 +1,18 @@
+/* Fundo translúcido da página inicial e da nova aba (o blur é do Hyprland).
+   Precisa de browser.tabs.allow_transparent_browser = true (user.js).
+   Mais/menos transparência: --vidro-pagina (0% = transparente, 100% = opaco). */
+@-moz-document url("about:home"), url("about:newtab"), url-prefix("about:home?"), url-prefix("about:newtab?") {
+  :root {
+    --vidro-pagina: 35%;
+  }
+
+  body {
+    background-color: color-mix(in srgb, var(--newtab-background-color, #11131a) var(--vidro-pagina), transparent) !important;
+  }
+}
+
+/* Arquivos de texto puro (.txt, "raw" do GitHub) seguem o modo escuro sem definir fundo:
+   sem isto o texto claro ficaria sobre branco. */
+:root:has(> head > link[href="resource://content-accessible/plaintext.css"]) {
+  background-color: Canvas !important;
+}

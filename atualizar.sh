@@ -19,7 +19,7 @@ cp "$HOME/.config/systemd/user/energia-auto.service" .config/systemd/user/
 perfil=$(find "$HOME/.config/mozilla/firefox" "$HOME/.mozilla/firefox" -maxdepth 1 -name '*.default-release' 2>/dev/null | head -1 || true)
 if [ -n "$perfil" ]; then
     mkdir -p firefox/chrome
-    cp "$perfil/chrome/userChrome.css" firefox/chrome/
+    cp "$perfil/chrome/userChrome.css" "$perfil/chrome/userContent.css" firefox/chrome/
     cp "$perfil/user.js" firefox/
 fi
 echo "Configs copiadas para $(pwd)/.config"
