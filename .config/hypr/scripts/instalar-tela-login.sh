@@ -34,7 +34,10 @@ user = "$GREETER_USER"
 EOF
 
 # 4. Troca o gerenciador de login no próximo boot (sem --now, pra não derrubar a sessão).
-systemctl disable plasmalogin.service
+#    O plasmalogin só existe no CachyOS com Plasma; no Arch não há o que desativar.
+if systemctl cat plasmalogin.service >/dev/null 2>&1; then
+  systemctl disable plasmalogin.service
+fi
 systemctl enable greetd.service
 
 echo

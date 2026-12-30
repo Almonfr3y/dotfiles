@@ -17,14 +17,15 @@ OCASIONAL=(kate mpv bazaar)
 VISUAL=(awww slurp grim imagemagick wl-clipboard brightnessctl playerctl fish starship fzf bat eza
         zoxide fastfetch cava socat jq keyd power-profiles-daemon kvantum papirus-icon-theme breeze
         plasma-integration xsettingsd wofi libnotify python-pillow python-numpy ttf-jetbrains-mono
-        ttf-jetbrains-mono-nerd noto-fonts noto-fonts-cjk noto-fonts-emoji)
+        ttf-jetbrains-mono-nerd noto-fonts noto-fonts-cjk noto-fonts-emoji inter-font adw-gtk-theme
+        plymouth)
 # O CachyOS já traz; num Arch mínimo é preciso pedir
 SISTEMA=(xdg-desktop-portal-hyprland xdg-desktop-portal-kde polkit-kde-agent xorg-xwayland greetd
          pipewire pipewire-alsa pipewire-pulse wireplumber sof-firmware pavucontrol networkmanager
          bluez bluez-utils ufw openssh udisks2 rsync unzip unrar ark gwenview ffmpegthumbs man-db
          intel-ucode intel-media-driver vulkan-intel lib32-vulkan-intel pacman-contrib)
 # Estão nos repositórios do CachyOS; no Arch vêm do AUR
-EXTRAS=(waypaper wlogout grimblast-git faugus-launcher shelly)
+EXTRAS=(waypaper wlogout grimblast-git faugus-launcher shelly phinger-cursors)
 
 # Steam e lib32 precisam do repositório multilib, que vem desligado no Arch
 if ! grep -q '^\[multilib\]' "$PACMAN_CONF"; then

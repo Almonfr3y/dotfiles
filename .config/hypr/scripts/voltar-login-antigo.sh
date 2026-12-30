@@ -7,6 +7,11 @@ if [[ $EUID -ne 0 ]]; then
   exit 1
 fi
 
+if ! systemctl cat plasmalogin.service >/dev/null 2>&1; then
+  echo "O Plasma Login Manager não está instalado. Para voltar ao login em texto: sudo systemctl disable greetd.service" >&2
+  exit 1
+fi
+
 systemctl disable greetd.service
 systemctl enable plasmalogin.service
 if [[ -f /etc/greetd/config.toml.antes-noctalia ]]; then

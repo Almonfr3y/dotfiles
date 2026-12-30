@@ -10,8 +10,13 @@ set -euo pipefail
 usar_tema() {
     kwriteconfig6 --notify --file kdeglobals --group Icons --key Theme "$1"
     gsettings set org.gnome.desktop.interface icon-theme "$1"
-    sed -i -E "s/^(gtk-icon-theme-name=\"?)[^\"]*/\1$1/" ~/.config/gtk-3.0/settings.ini ~/.config/gtk-4.0/settings.ini ~/.gtkrc-2.0
-    sed -i -E "s/^(Net\/IconThemeName \")[^\"]*/\1$1/" ~/.config/xsettingsd/xsettingsd.conf
+    # Numa instalação nova alguns destes arquivos ainda não existem: ajusta só os que houver
+    local f
+    for f in ~/.config/gtk-3.0/settings.ini ~/.config/gtk-4.0/settings.ini ~/.gtkrc-2.0; do
+        if [ -f "$f" ]; then sed -i -E "s/^(gtk-icon-theme-name=\"?)[^\"]*/\1$1/" "$f"; fi
+    done
+    f=~/.config/xsettingsd/xsettingsd.conf
+    if [ -f "$f" ]; then sed -i -E "s/^(Net\/IconThemeName \")[^\"]*/\1$1/" "$f"; fi
 }
 
 case "${1:-}" in
