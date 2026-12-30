@@ -331,6 +331,11 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu), { description = "Abrir aplicat
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("waypaper"), { description = "Escolher wallpaper" })
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo(), { description = "Pseudo-tile" })
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("gtk-launch zane"), { description = "Abrir o Zane" })
+-- Caixa rápida do Zane (SUPER + SHIFT + Z): avisa o Zane aberto pelo soquete; se não houver, abre com --caixa.
+hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.exec_cmd(
+    "printf alternar | socat -t 1 - UNIX-CONNECT:$XDG_RUNTIME_DIR/zane-caixa.sock 2>/dev/null"
+    .. " || " .. os.getenv("HOME") .. "/.local/opt/zane/Zane.AppImage --caixa"
+), { description = "Caixa rápida do Zane" })
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"), { description = "Alternar divisão (dwindle)" })
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("firefox"), { description = "Firefox" })
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(terminal .. " -e $HOME/.local/bin/claude"), { description = "Claude Code" })
@@ -582,6 +587,20 @@ hl.window_rule({
     size      = "monitor_w*0.7 monitor_h*0.5",
     move      = "monitor_w*0.15 50",
     workspace = "special:dropdown",
+})
+
+-- Caixa rápida do Zane (SUPER + SHIFT + Z): por cima de tudo, no alto e no centro, em qualquer workspace.
+-- A janela é transparente e de tamanho fixo (só o cartão dentro dela cresce): sem borda, sombra nem blur.
+hl.window_rule({
+    name  = "zane-caixa",
+    match = { title = "^Zane: caixa rápida$" },
+    float = true,
+    pin   = true,
+    move  = "monitor_w*0.5-340 monitor_h*0.16",
+    border_size = 0,
+    rounding    = 0,
+    no_shadow   = true,
+    no_blur     = true,
 })
 
 -- Zane.Notes (atalho SUPER + N): flutua no topo, centralizado, e vive no workspace especial "notas".
