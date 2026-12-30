@@ -7,6 +7,11 @@ import configparser, os, re
 
 TRANSPARENCIA = 38   # % que se tira da opacidade do fundo da janela (0 = opaco)
 
+# Reflexo Aero (branco na metade de cima): opacidade no topo e no meio. (0, 0) = sem reflexo
+BRILHO_BARRA = (0.30, 0.09)   # barra de ferramentas e de menus
+BRILHO_BOTAO = (0.26, 0.08)   # botões
+FUNDO_BARRA = 0.45            # opacidade da cor por baixo do reflexo da barra (antes: 1)
+
 casa = os.path.expanduser("~")
 base = "/usr/share/Kvantum/Nordic-Darker/Nordic-Darker"
 destino = f"{casa}/.config/Kvantum/NoctaliaVidro"
@@ -40,10 +45,36 @@ troca = {k: hexa(v) for k, v in troca.items()}
 def pintar(conteudo):
     return re.sub(r"#[0-9a-fA-F]{6}", lambda m: troca.get(m[0].lower(), m[0]), conteudo)
 
+def degrade(nome, brilho):
+    topo, meio = brilho
+    return (f'<linearGradient id="{nome}" x1="0" y1="0" x2="0" y2="1">'
+            f'<stop offset="0" style="stop-color:#ffffff;stop-opacity:{topo}"/>'
+            f'<stop offset="0.49" style="stop-color:#ffffff;stop-opacity:{meio}"/>'
+            f'<stop offset="0.5" style="stop-color:#ffffff;stop-opacity:0"/>'
+            f'<stop offset="1" style="stop-color:#ffffff;stop-opacity:0"/></linearGradient>')
+
+def envidracar(svg):
+    """Troca a forma lisa de cada elemento por um grupo: a forma original + o reflexo por cima."""
+    svg = svg.replace("</defs>", degrade("brilhoBarra", BRILHO_BARRA) + degrade("brilhoBotao", BRILHO_BOTAO) + "</defs>", 1)
+    alvos = {"menubar-normal": "brilhoBarra", "button-normal": "brilhoBotao", "button-focused": "brilhoBotao",
+             "button-pressed": "brilhoBotao", "button-toggled": "brilhoBotao"}
+    for alvo, grad in alvos.items():
+        forma = re.search(r'<(?:rect|path)\b[^>]*\sid="%s"[^>]*/>' % alvo, svg)
+        if not forma:
+            raise SystemExit(f"elemento {alvo} não encontrado: o Nordic-Darker mudou?")
+        base = re.sub(r'\sid="[^"]*"', "", forma[0])
+        luz = re.sub(r'\sstyle="[^"]*"', f' style="fill:url(#{grad})"', base)
+        if alvo == "menubar-normal":
+            base = base.replace("fill-opacity:1", f"fill-opacity:{FUNDO_BARRA}")
+        svg = svg.replace(forma[0], f'<g id="{alvo}">{base}{luz}</g>', 1)
+    return svg
+
 os.makedirs(destino, exist_ok=True)
 for ext in ("svg", "kvconfig"):
     with open(f"{base}.{ext}") as f:
         conteudo = pintar(f.read())
+    if ext == "svg":
+        conteudo = envidracar(conteudo)
     if ext == "kvconfig":
         conteudo = re.sub(r"(?m)^reduce_window_opacity=.*", f"reduce_window_opacity={TRANSPARENCIA}", conteudo)
         conteudo = re.sub(r"(?m)^comment=.*", "comment=Nordic-Darker com as cores do Noctalia (kvantum-vidro.sh)", conteudo)

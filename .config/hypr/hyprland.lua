@@ -136,15 +136,15 @@ local cores = okCores and noctaliaTema.colors or {
 
 hl.config({
     general = {
-        gaps_in  = 5,
-        gaps_out = 10,
+        gaps_in  = 2,
+        gaps_out = 0,
 
         border_size = 2,
 
         -- Borda da janela ativa: gradiente com as cores do wallpaper, girando (animação "borderangle")
         col = {
             active_border   = { colors = {"rgba(ffffffcc)", cores.primary, cores.secondary, "rgba(ffffff66)"}, angle = 45 },  -- brancos = reflexo de vidro
-            inactive_border = cores.surface,
+            inactive_border = "rgba(ffffff40)",   -- beirada de vidro, branco 25% (antes: cores.surface, quase preta)
         },
 
         resize_on_border = true,
@@ -174,7 +174,7 @@ hl.config({
 
         blur = {
             enabled            = true,
-            size               = 12,
+            size               = 8,       -- antes: 12 (apagava as formas do wallpaper)
             passes             = 3,
             new_optimizations  = true,
             xray               = false,
@@ -513,7 +513,7 @@ hl.window_rule({
 })
 
 -- Transparência por app (o blur do Hyprland aparece por trás). Valores: "ativa inativa".
--- O Alacritty (e o Claude Code dentro dele) usa opacity = 0.80 no alacritty.toml; a regra "transparencia-terminal" cuida da janela sem foco.
+-- O Alacritty (e o Claude Code dentro dele) usa opacity = 0.68 no alacritty.toml; a regra "transparencia-terminal" cuida da janela sem foco.
 -- Firefox, vídeos e jogos ficam opacos (não entram em nenhuma regra).
 hl.window_rule({
     name    = "transparencia-apps",
@@ -536,7 +536,7 @@ hl.window_rule({
     opacity = "1.0 0.90",
 })
 
--- Alacritty igual ao Dolphin: 0.80 em foco (só o fundo, pelo alacritty.toml) e 0.70 sem foco (0.80 x 0.875)
+-- Alacritty: 0.68 em foco (só o fundo, pelo alacritty.toml) e ~0.60 sem foco (0.68 x 0.875)
 hl.window_rule({
     name    = "transparencia-terminal",
     match   = { class = "^(Alacritty|terminal-suspenso)$" },

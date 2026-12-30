@@ -37,3 +37,6 @@ user_pref("media.ffmpeg.vaapi.enabled", true);
 
 // --- Vidro nas abas e barra de endereco (chrome/userChrome.css) ---
 user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+
+// --- Vidro no fundo da pagina inicial / nova aba (chrome/userContent.css) ---
+user_pref("browser.tabs.allow_transparent_browser", true);

@@ -1,0 +1,11 @@
+[Unit]
+Description=Perfil de energia e brilho conforme tomada/bateria
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/energia-auto.sh
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

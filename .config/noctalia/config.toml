@@ -34,9 +34,11 @@ position           = "top"
 thickness          = 34
 background_opacity = 0.45   # vidro (antes: 1.0)
 compositor_blur    = true
+border             = "#ffffff59"   # fio claro na beirada do vidro (branco 35%)
+border_width       = 1
 radius             = 12
-margin_ends        = 9
-margin_edge        = 4
+margin_ends        = 1
+margin_edge        = 1
 padding            = 14
 widget_spacing     = 6
 shadow             = true
@@ -75,9 +77,14 @@ edge_smoothness     = 0.4
 # Painéis (launcher, clipboard, central de controle) em modo "vidro": fundo translúcido com blur do Hyprland
 [shell.panel]
 transparency_mode = "glass"
+borders      = true
+border_color = "#ffffff59"
+border_width = 1
 
 [notification]
 background_opacity = 0.85
+border_color = "#ffffff59"
 
 [osd]
 background_opacity = 0.85
+border_color = "#ffffff59"

@@ -17,6 +17,8 @@ O visual é inspirado no **Frutiger Aero**: vidro com blur na barra, no Dolphin,
 | `.config/wlogout/` | Menu de desligar, com reflexo de vidro |
 | `.config/Kvantum/`, `.config/dolphinrc`, `.config/gtk-*/` | Estilo dos apps KDE e GTK. O tema `NoctaliaVidro` é gerado por `kvantum-vidro.sh` |
 | `firefox/` | Abas e barra de endereço em vidro (`userChrome.css`) e preferências (`user.js`) |
+| `instalar-apps.sh` | Reinstala os aplicativos num CachyOS novo |
+| `.local/bin/energia-auto.sh` | Perfil de energia e brilho conforme tomada ou bateria (serviço `energia-auto`) |
 | `instalar-visual.sh` | Prepara ícones, estilo Kvantum e Firefox numa instalação nova |
 | `.config/fish/`, `.config/starship.toml` | Shell e prompt |
 | `.config/fastfetch/`, `.config/cava/` | Fastfetch e visualizador de áudio |
@@ -46,7 +48,10 @@ Os arquivos `hypr/noctalia.lua`, `alacritty/themes/noctalia.toml`, `cava/themes/
 
 ```sh
 git clone https://github.com/Almonfr3y/dotfiles.git ~/dotfiles
+~/dotfiles/instalar-apps.sh
 cp -r ~/dotfiles/.config/. ~/.config/
+mkdir -p ~/.local/bin && cp ~/dotfiles/.local/bin/* ~/.local/bin/
+systemctl --user enable --now energia-auto.service
 ~/dotfiles/instalar-visual.sh
 ```
 

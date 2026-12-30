@@ -1,5 +1,5 @@
 /* Vidro no Firefox: abas e barra de endereço translúcidas (o blur é do Hyprland).
-   Sites e vídeos continuam opacos. Desfazer: apague a pasta chrome/ e reinicie o Firefox.
+   Sites e vídeos continuam opacos; o fundo da nova aba fica em userContent.css. Desfazer: apague a pasta chrome/ e reinicie o Firefox.
    Mais/menos transparência: --vidro (0% = transparente, 100% = opaco). */
 :root {
   --vidro: 55%;
@@ -31,7 +31,19 @@
   background: linear-gradient(to bottom, rgb(255 255 255 / 0.26), rgb(255 255 255 / 0.10) 49%, rgb(255 255 255 / 0.04) 50%) !important;
 }
 
-/* a área da página continua opaca */
+/* a área da página continua opaca (menos na página inicial / nova aba, abaixo) */
 #tabbrowser-tabpanels, #browser {
   background-color: var(--lwt-accent-color, #11131a) !important;
+}
+
+/* página inicial / nova aba (reconhecida pelo ícone padrão da aba): a janela fica transparente
+   e o tom do vidro vem do userContent.css */
+:root:not([inFullscreen]):has(.tabbrowser-tab[selected][image^="chrome://branding/"]) :is(#browser, #tabbrowser-tabpanels, .browserContainer) {
+  background-color: transparent !important;
+}
+
+/* site que não define cor de fundo continua branco, como no Firefox normal
+   (só depois de carregar, para não piscar branco) */
+:root:has(.tabbrowser-tab[selected]:not([busy], [image^="chrome://"])) #tabbrowser-tabpanels browser[type="content"] {
+  background-color: #fff !important;
 }
