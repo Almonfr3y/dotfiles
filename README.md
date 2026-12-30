@@ -1,6 +1,6 @@
 # dotfiles
 
-Meu desktop **Hyprland** no CachyOS, com a config em Lua (`hyprland.lua`) e o shell [Noctalia](https://github.com/noctalia-dev).
+Meu desktop **Hyprland** no Arch Linux e no CachyOS, com a config em Lua (`hyprland.lua`) e o shell [Noctalia](https://github.com/noctalia-dev).
 Tudo muda de cor junto com o wallpaper: as bordas das janelas, a barra, o terminal, o prompt, o fastfetch, o Firefox, a tela de login e até o menu do GRUB.
 
 O visual é inspirado no **Frutiger Aero**: vidro com blur na barra, no Dolphin, no Kate e no Firefox, reflexo nos botões do menu de desligar e pastas do Windows 7 pintadas na cor do wallpaper.
@@ -17,7 +17,8 @@ O visual é inspirado no **Frutiger Aero**: vidro com blur na barra, no Dolphin,
 | `.config/wlogout/` | Menu de desligar, com reflexo de vidro |
 | `.config/Kvantum/`, `.config/dolphinrc`, `.config/gtk-*/` | Estilo dos apps KDE e GTK. O tema `NoctaliaVidro` é gerado por `kvantum-vidro.sh` |
 | `firefox/` | Abas e barra de endereço em vidro (`userChrome.css`) e preferências (`user.js`) |
-| `instalar-apps.sh` | Reinstala os aplicativos num CachyOS novo |
+| `instalar-apps.sh` | Instala os aplicativos num Arch Linux ou CachyOS novo |
+| `kvantum/` | Tema Nordic-Darker (de Eliver Lara, GPL-3.0), base do estilo de vidro |
 | `.local/bin/energia-auto.sh` | Perfil de energia e brilho conforme tomada ou bateria (serviço `energia-auto`) |
 | `instalar-visual.sh` | Prepara ícones, estilo Kvantum e Firefox numa instalação nova |
 | `.config/fish/`, `.config/starship.toml` | Shell e prompt |

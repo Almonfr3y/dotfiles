@@ -26,8 +26,9 @@ if [ "${1:-}" = "--instalar" ]; then
     FONTE_NEGRITO=/usr/share/fonts/TTF/JetBrainsMono-Bold.ttf
 
     mkdir -p "$TEMA"
-    cp -a "$BASE/icons" "$TEMA/"
-    install -m 644 "$CACHYOS/icons/cachyos.png" "$TEMA/icons/cachyos.png"
+    # Fora do CachyOS estas pastas podem não existir: o menu funciona, só fica sem ícones
+    if [ -d "$BASE/icons" ]; then cp -a "$BASE/icons" "$TEMA/"; fi
+    if [ -f "$CACHYOS/icons/cachyos.png" ]; then install -D -m 644 "$CACHYOS/icons/cachyos.png" "$TEMA/icons/cachyos.png"; fi
 
     # Fontes no formato do GRUB (mesma família do terminal)
     grub-mkfont -s 20 -o "$TEMA/jetbrains_20.pf2" "$FONTE"
@@ -41,6 +42,7 @@ if [ "${1:-}" = "--instalar" ]; then
 
     # Aponta o GRUB para o tema (backup da config na primeira vez) e regera o grub.cfg
     [ -f /etc/default/grub.antes-tema-noctalia ] || cp /etc/default/grub /etc/default/grub.antes-tema-noctalia
+    grep -q '^GRUB_THEME=' /etc/default/grub || echo "GRUB_THEME=" >> /etc/default/grub
     sed -i "s|^GRUB_THEME=.*|GRUB_THEME='$TEMA/theme.txt'|" /etc/default/grub
     grep -q '^GRUB_GFXMODE=' /etc/default/grub || echo "GRUB_GFXMODE=" >> /etc/default/grub
     sed -i "s|^GRUB_GFXMODE=.*|GRUB_GFXMODE=${LARGURA}x${ALTURA},auto|" /etc/default/grub

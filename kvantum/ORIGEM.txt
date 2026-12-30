@@ -1,0 +1,2 @@
+Tema Nordic, de Eliver Lara: https://github.com/EliverLara/Nordic
+Licença GPL-3.0. Cópia sem alterações do pacote kvantum-theme-nordic-git.
